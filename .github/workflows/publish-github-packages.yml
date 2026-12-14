@@ -1,0 +1,119 @@
+name: Publish to GitHub Packages
+
+on:
+  release:
+    types: [published]
+
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: github-packages-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish NuGet Package
+    runs-on: ubuntu-latest
+
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      github.event.release.prerelease == false
+
+    steps:
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Validate release tag
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid release tag: $RELEASE_TAG"
+            exit 1
+          fi
+
+          VERSION="${RELEASE_TAG#v}"
+
+          echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+          echo "Release tag: $RELEASE_TAG"
+          echo "Package version: $VERSION"
+
+      - name: Download package from GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p artifacts
+
+          gh release download "$RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "SilverBullet.Parallelization.${VERSION}.nupkg" \
+            --dir artifacts
+
+      - name: Validate NuGet package
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          PACKAGE="artifacts/SilverBullet.Parallelization.${VERSION}.nupkg"
+
+          if [[ ! -s "$PACKAGE" ]]; then
+            echo "::error::NuGet package not found or empty."
+            exit 1
+          fi
+
+          unzip -tq "$PACKAGE"
+
+          echo "Package found: $PACKAGE"
+          sha256sum "$PACKAGE"
+
+          echo "PACKAGE_PATH=$PACKAGE" >> "$GITHUB_ENV"
+
+      - name: Publish to GitHub Packages
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          dotnet nuget push "$PACKAGE_PATH" \
+            --source "https://nuget.pkg.github.com/${GITHUB_REPOSITORY_OWNER}/index.json" \
+            --api-key "$GITHUB_TOKEN" \
+            --skip-duplicate \
+            --no-symbols
+
+      - name: Publish summary
+        shell: bash
+        run: |
+          {
+            echo "## GitHub Packages"
+            echo ""
+            echo "| Property | Value |"
+            echo "|---|---|"
+            echo "| Package | SilverBullet.Parallelization |"
+            echo "| Version | ${VERSION} |"
+            echo "| Release | ${RELEASE_TAG} |"
+            echo "| Registry | GitHub Packages |"
+            echo "| Repository | ${GITHUB_REPOSITORY} |"
+            echo ""
+            echo "Package publication step completed."
+          } >> "$GITHUB_STEP_SUMMARY"
