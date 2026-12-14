@@ -1,0 +1,32 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SilverBullet.Parallelization.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SilverBullet.Parallelization.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+    <File Path="LICENSE" />
+    <File Path="CHANGELOG.md" />
+    <File Path=".gitignore" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="docs/README.md" />
+  </Folder>
+  <Folder Name="/docs/Monitoring/">
+    <File Path="docs/Monitoring/METRICS.md" />
+  </Folder>
+  <Folder Name="/docs/Integration/">
+    <File Path="docs/Integration/APPLICATIONS.md" />
+  </Folder>
+  <Folder Name="/docs/Engines/">
+    <File Path="docs/Engines/API_REFERENCE.md" />
+    <File Path="docs/Engines/ENGINES_GUIDE.md" />
+  </Folder>
+  <Folder Name="/docs/Performance/">
+    <File Path="docs/Performance/TUNING.md" />
+    <File Path="docs/Performance/MEASUREMENT.md" />
+    <File Path="docs/Performance/OBJECTPOOL.md" />
+  </Folder>
+</Solution>

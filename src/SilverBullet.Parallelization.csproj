@@ -1,0 +1,59 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net11.0;netstandard2.1</TargetFrameworks>
+		<LangVersion>latest</LangVersion>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<GenerateCompatibilityAssemblyAttribute>false</GenerateCompatibilityAssemblyAttribute>
+		<SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+
+		<!-- Package Version Information -->
+		<Version>1.0.0</Version>
+		<AssemblyVersion>1.0.0.0</AssemblyVersion>
+		<FileVersion>1.0.0.0</FileVersion>
+		<InformationalVersion>1.0.0</InformationalVersion>
+
+		<!-- NuGet Package Metadata -->
+		<Title>SilverBullet Parallelization Engine</Title>
+		<Authors>SilverBullet Team</Authors>
+		<PackageId>SilverBullet.Parallelization</PackageId>
+		<Description>Parallel job processing for .NET with batch, channel, streaming, priority and pipeline engines. Configure concurrency, retries and rate limits, and observe results through events and metrics.</Description>
+		<PackageTags>parallelization;concurrency;task-orchestration;pipeline;channel;batch-processing;streaming;circuit-breaker;rate-limiting;backpressure;retry-policy;resilience;metrics;observability;pooling;dotnet;performance</PackageTags>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<Copyright>Copyright (c) 2026 SilverBullet Team. All rights reserved.</Copyright>
+
+		<!-- Repository Information -->
+		<PackageProjectUrl>https://github.com/mohamm4dx/SilverBullet.Parallelization</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/mohamm4dx/SilverBullet.Parallelization</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>
+		<RepositoryBranch>main</RepositoryBranch>
+
+		<!-- Package Content -->
+		<PackageReleaseNotes>Initial release: Batch, Channel, Streaming, Priority and Pipeline engines, adaptive batch modes and execution metrics. See https://github.com/mohamm4dx/SilverBullet.Parallelization/blob/main/CHANGELOG.md</PackageReleaseNotes>
+
+		<!-- Symbol & Source Link -->
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+		<PublishRepositoryUrl>true</PublishRepositoryUrl>
+		<EmbedUntrackedSources>true</EmbedUntrackedSources>
+		<DebugType>portable</DebugType>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="System.Threading.Channels" Version="11.0.1" />
+	</ItemGroup>
+
+	<!-- Package Content Files -->
+	<ItemGroup>
+		<None Include="../README.md;../CHANGELOG.md;../LICENSE;../assets/icon.png" Link="%(Filename)%(Extension)" Pack="true" PackagePath="/" />
+	</ItemGroup>
+
+</Project>
