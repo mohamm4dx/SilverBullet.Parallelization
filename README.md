@@ -77,3 +77,19 @@ For a single synchronous background operation with progress reporting, see [Thre
 - [API reference](https://github.com/mohamm4dx/SilverBullet.Parallelization/blob/main/docs/Engines/API_REFERENCE.md) — lifecycle, timeouts, retries, rate limits, events and metrics.
 - [Performance tuning](https://github.com/mohamm4dx/SilverBullet.Parallelization/blob/main/docs/Performance/TUNING.md) — choose worker and queue limits, then [measure the effect](https://github.com/mohamm4dx/SilverBullet.Parallelization/blob/main/docs/Performance/MEASUREMENT.md).
 - [Object pools](https://github.com/mohamm4dx/SilverBullet.Parallelization/blob/main/docs/Performance/OBJECTPOOL.md) — rent temporary buffers, reset reusable objects and manage token lifetimes.
+
+## Community & Support
+
+Follow SilverBullet.Parallelization releases, ask questions, and share how you use the library in your .NET projects.
+
+[![Telegram](https://img.shields.io/badge/Telegram-Join%20Channel-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/SilverBullet_Soft)
+[![GitHub Discussions](https://img.shields.io/badge/GitHub-Discussions-8250DF?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mohamm4dx/SilverBullet.Parallelization/discussions)
+[![GitHub Issues](https://img.shields.io/badge/GitHub-Issues-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mohamm4dx/SilverBullet.Parallelization/issues)
+
+- **[Releases](https://github.com/mohamm4dx/SilverBullet.Parallelization/releases)** — Read release notes and see what changed in each version.
+- **[Discussions](https://github.com/mohamm4dx/SilverBullet.Parallelization/discussions)** — Ask which engine fits your workload, share examples, or discuss ideas.
+- **[Issues](https://github.com/mohamm4dx/SilverBullet.Parallelization/issues)** — Request a feature or report a bug. For bugs, include the package version, .NET version, and a minimal example that reproduces the problem.
+
+## License
+
+[MIT](https://github.com/mohamm4dx/SilverBullet.Parallelization/blob/main/LICENSE) · Copyright (c) 2026 SilverBullet Team
